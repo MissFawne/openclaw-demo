@@ -4,209 +4,100 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpenClaw · Research Pipeline Demo</title>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    @keyframes blink   { 50% { opacity: 0 } }
-    @keyframes spin    { to  { transform: rotate(360deg) } }
-    @keyframes fadeUp  { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
-
+    @keyframes blink  { 50% { opacity: 0 } }
+    @keyframes spin   { to  { transform: rotate(360deg) } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
     :root {
-      --green:  #00ff9d;
-      --blue:   #00c8ff;
-      --orange: #ff6b35;
-      --bg:     #080808;
-      --card:   #0d0d0d;
-      --border: #1a1a1a;
-      --mono:   'IBM Plex Mono', monospace;
+      --rose: #c4847a; --rose-dim: #8c5a55; --rose-faint: #c4847a18; --mauve: #9b7b8a;
+      --sand: #b8a99a; --bg: #0e0c0c; --card: #131010; --border: #231e1e; --border2: #1a1515; --text: #d4c8c4; --text-dim: #6b5e5e;
+      --mono: 'DM Mono', monospace; --serif: 'Playfair Display', serif;
     }
-
-    body {
-      background: var(--bg);
-      color: #e0e0e0;
-      font-family: var(--mono);
-      min-height: 100vh;
-      padding: 40px 20px;
-      display: flex;
-      justify-content: center;
-    }
-
+    body { background: var(--bg); color: var(--text); font-family: var(--mono); min-height: 100vh; padding: 44px 24px; display: flex; justify-content: center; }
     #app { width: 100%; max-width: 680px; }
-
-    /* ── Header ── */
     .header { margin-bottom: 36px; }
-    .header .eyebrow { font-size: 9px; color: #2a2a2a; letter-spacing: 0.25em; margin-bottom: 12px; }
-    .header h1 { font-size: clamp(18px, 3.5vw, 24px); font-weight: 400; color: #fff; line-height: 1.3; }
-    .header h1 span { color: #222; }
-    .header p  { color: #333; font-size: 12px; margin-top: 8px; line-height: 1.6; }
-
-    /* ── Input area ── */
-    #input-area { margin-bottom: 0; }
+    .header .eyebrow { font-size: 9px; color: var(--text-dim); letter-spacing: 0.3em; margin-bottom: 14px; font-style: italic; }
+    .header h1 { font-family: var(--serif); font-size: clamp(22px, 4vw, 30px); font-weight: 400; color: var(--text); line-height: 1.25; }
+    .header h1 em { font-style: italic; color: var(--rose); }
+    .header p { color: var(--text-dim); font-size: 12px; margin-top: 10px; line-height: 1.7; }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .chip {
-      background: transparent; border: 1px solid #1a1a1a; color: #3a3a3a;
-      padding: 5px 10px; border-radius: 4px; font-size: 11px; cursor: pointer;
-      font-family: var(--mono); transition: all 0.2s;
-    }
-    .chip:hover { border-color: #2e2e2e; color: #666; }
-
+    .chip { background: transparent; border: 1px solid var(--border); color: var(--text-dim); padding: 5px 12px; border-radius: 20px; font-size: 11px; cursor: pointer; font-family: var(--mono); transition: all 0.2s; }
+    .chip:hover { border-color: var(--rose-dim); color: var(--sand); }
+    .chip.active { border-color: var(--rose); color: var(--rose); background: var(--rose-faint); }
     .input-row { display: flex; gap: 10px; }
-    #query-input {
-      flex: 1; background: var(--card); border: 1px solid var(--border); color: #e0e0e0;
-      padding: 12px 14px; border-radius: 6px; font-size: 13px;
-      font-family: var(--mono); outline: none; transition: border-color 0.2s;
-    }
-    #query-input:focus { border-color: #00ff9d55; }
-    #run-btn {
-      background: var(--card); color: #333; border: 1px solid var(--border);
-      padding: 12px 20px; border-radius: 6px; font-size: 12px; cursor: not-allowed;
-      font-family: var(--mono); font-weight: 500; letter-spacing: 0.05em; transition: all 0.3s;
-      white-space: nowrap;
-    }
-    #run-btn.ready { background: var(--green); color: #000; border-color: var(--green); cursor: pointer; }
-
-    /* ── Shared section ── */
+    #query-input { flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 8px; font-size: 13px; font-family: var(--mono); outline: none; transition: border-color 0.25s; }
+    #query-input::placeholder { color: var(--text-dim); }
+    #query-input:focus { border-color: var(--rose-dim); }
+    #run-btn { background: var(--card); color: var(--text-dim); border: 1px solid var(--border); padding: 12px 22px; border-radius: 8px; font-size: 12px; cursor: not-allowed; font-family: var(--mono); font-weight: 500; letter-spacing: 0.06em; transition: all 0.3s; white-space: nowrap; }
+    #run-btn.ready { background: var(--rose); color: #1a0f0f; border-color: var(--rose); cursor: pointer; }
     .section { margin-top: 24px; animation: fadeUp 0.4s ease; }
-    .section-label { font-size: 9px; color: #2a2a2a; letter-spacing: 0.2em; margin-bottom: 10px; }
-
-    /* ── Event label ── */
-    #event-label {
-      padding: 10px 14px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 6px; margin-top: 20px; animation: fadeUp 0.3s ease;
-    }
-    #event-label .prefix { font-size: 9px; color: #2a2a2a; letter-spacing: 0.15em; }
-    #event-label .value  { font-size: 13px; color: #666; }
-
-    /* ── Pipeline steps ── */
+    .section-label { font-size: 9px; color: var(--text-dim); letter-spacing: 0.22em; margin-bottom: 12px; font-style: italic; }
+    #event-label { padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; margin-top: 20px; animation: fadeUp 0.3s ease; }
+    #event-label .prefix { font-size: 9px; color: var(--text-dim); letter-spacing: 0.18em; }
+    #event-label .value { font-size: 13px; color: var(--sand); }
     #pipeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .step {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 16px; border-radius: 6px;
-      border: 1px solid #1e1e1e; background: transparent;
-      transition: all 0.5s ease; opacity: 0.3;
-    }
-    .step.active { opacity: 1; }
-    .step.done   { opacity: 1; }
-    .step-icon   { font-size: 20px; color: #333; transition: color 0.5s; }
-    .step-label  { font-size: 11px; color: #444; letter-spacing: 0.08em; transition: color 0.5s; flex: 1; }
-    .step-check  { font-size: 12px; display: none; }
-    .step-spinner {
-      width: 10px; height: 10px; border-radius: 50%;
-      border: 2px solid #555; border-top-color: transparent;
-      animation: spin 0.8s linear infinite; display: none;
-    }
-
-    /* ── Code block ── */
-    #code-block {
-      background: #0a0a0a; border: 1px solid #161616; border-radius: 8px;
-      padding: 20px 22px;
-    }
-    #code-filename { font-size: 9px; color: #222; letter-spacing: 0.15em; margin-bottom: 16px; }
-    .code-line { font-size: 13px; line-height: 1.8; min-height: 1.8em; white-space: pre; }
-    .cursor { animation: blink 0.8s step-end infinite; color: var(--green); }
-
-    /* ── Spinner line ── */
-    #synth-spinner { text-align: center; padding: 16px; color: #2a2a2a; font-size: 12px; }
-    #synth-spinner .dots { animation: blink 1s step-end infinite; }
-
-    /* ── Results ── */
-    .card {
-      background: var(--card); border: 1px solid #161616;
-      border-radius: 8px; padding: 20px; margin-bottom: 10px;
-    }
-    .card-label { font-size: 9px; color: #2a2a2a; letter-spacing: 0.15em; margin-bottom: 10px; }
-    .card-body  { font-size: 13px; color: #aaa; line-height: 1.8; }
-
+    .step { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 6px; border: 1px solid var(--border2); background: transparent; transition: all 0.5s ease; opacity: 0.25; }
+    .step-icon { font-size: 18px; color: var(--text-dim); transition: color 0.5s; }
+    .step-label { font-size: 11px; color: var(--text-dim); letter-spacing: 0.06em; transition: color 0.5s; flex: 1; }
+    .step-check { font-size: 12px; display: none; }
+    .step-spinner { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--rose-dim); border-top-color: transparent; animation: spin 0.9s linear infinite; display: none; }
+    #code-block { background: #0b0909; border: 1px solid var(--border2); border-radius: 10px; padding: 22px 24px; }
+    #code-filename { font-size: 9px; color: #2e2525; letter-spacing: 0.18em; margin-bottom: 18px; font-style: italic; }
+    .code-line { font-size: 12.5px; line-height: 1.9; min-height: 1.9em; white-space: pre; }
+    .cursor { animation: blink 0.9s step-end infinite; color: var(--rose); }
+    #synth-spinner { text-align: center; padding: 18px; color: var(--text-dim); font-size: 12px; font-style: italic; }
+    .card { background: var(--card); border: 1px solid var(--border2); border-radius: 10px; padding: 20px; margin-bottom: 10px; }
+    .card-label { font-size: 9px; color: var(--text-dim); letter-spacing: 0.18em; margin-bottom: 10px; }
+    .card-body { font-size: 13px; color: #a89898; line-height: 1.85; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .risk-value { font-size: 22px; font-weight: 500; }
-    .action-value { font-size: 12px; color: #777; line-height: 1.6; }
-
-    .source-item {
-      font-size: 11px; color: #555; line-height: 1.7; margin-bottom: 6px;
-      padding-left: 10px; border-left: 1px solid #1a1a1a;
-    }
-
+    .verdict-value { font-family: var(--serif); font-size: 20px; font-weight: 400; font-style: italic; }
+    .action-value { font-size: 12px; color: #6b5e5e; line-height: 1.7; }
+    .source-item { font-size: 11px; color: #4a3f3f; line-height: 1.75; margin-bottom: 7px; padding-left: 11px; border-left: 1px solid var(--border); }
     .results-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
-    .time-label { font-size: 10px; color: #222; }
-    #reset-btn {
-      background: transparent; border: 1px solid #1a1a1a; color: #333;
-      padding: 7px 14px; border-radius: 5px; font-size: 11px; cursor: pointer;
-      font-family: var(--mono); transition: all 0.2s;
-    }
-    #reset-btn:hover { border-color: #2e2e2e; color: #666; }
-
-    .error-box {
-      background: #110808; border: 1px solid #ff444422; border-radius: 8px;
-      padding: 16px; color: #ff5555; font-size: 12px; margin-top: 16px;
-    }
-
-    ::-webkit-scrollbar { width: 3px; }
-    ::-webkit-scrollbar-thumb { background: #1e1e1e; }
+    .time-label { font-size: 10px; color: #2e2525; font-style: italic; }
+    #reset-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); padding: 7px 14px; border-radius: 5px; font-size: 11px; cursor: pointer; font-family: var(--mono); transition: all 0.2s; }
+    #reset-btn:hover { border-color: var(--rose-dim); color: var(--sand); }
+    ::-webkit-scrollbar { width: 3px; } ::-webkit-scrollbar-thumb { background: var(--border); }
   </style>
 </head>
 <body>
 <div id="app">
-
-  <!-- Header -->
   <div class="header">
-    <div class="eyebrow">OPENCLAW · RESEARCH PIPELINE · LIVE DEMO</div>
-    <h1>web_search <span>+</span> web_fetch</h1>
-    <p>enter a business event. watch the pipeline run.</p>
+    <div class="eyebrow">OPENCLAW · RESEARCH PIPELINE · DEMO</div>
+    <h1>is this startup <em>worth</em> following?</h1>
+    <p>drop in a name. watch the pipeline decide.</p>
   </div>
 
-  <!-- Input -->
   <div id="input-area">
     <div class="chips">
-      <button class="chip" onclick="setChip(this)">competitor launched a lower-cost pricing tier</button>
-      <button class="chip" onclick="setChip(this)">enterprise client flagged a contract renewal risk</button>
-      <button class="chip" onclick="setChip(this)">new compliance regulation affecting SaaS data handling</button>
-      <button class="chip" onclick="setChip(this)">key hire accepted an offer from a rival firm</button>
-      <button class="chip" onclick="setChip(this)">client legal team requested updated liability terms</button>
+      <button class="chip" onclick="setChip(this)">Perplexity AI</button>
+      <button class="chip" onclick="setChip(this)">Linear</button>
+      <button class="chip" onclick="setChip(this)">Replit</button>
+      <button class="chip" onclick="setChip(this)">Vercel</button>
+      <button class="chip" onclick="setChip(this)">Cursor</button>
     </div>
     <div class="input-row">
-      <input id="query-input" type="text" placeholder="describe the business event..." oninput="onInput()" onkeydown="if(event.key==='Enter') runPipeline()" />
+      <input id="query-input" type="text" placeholder="type a startup name..." oninput="onInput()" onkeydown="if(event.key==='Enter') runPipeline()" />
       <button id="run-btn" onclick="runPipeline()">→ run</button>
     </div>
   </div>
 
-  <!-- Event label (hidden until run) -->
   <div id="event-label" style="display:none">
-    <span class="prefix">EVENT → </span><span class="value" id="event-value"></span>
+    <span class="prefix">RESEARCHING → </span><span class="value" id="event-value"></span>
   </div>
 
-  <!-- Stage 1: Pipeline -->
   <div id="pipeline-section" class="section" style="display:none">
     <div class="section-label">01 · PIPELINE</div>
     <div id="pipeline-grid">
-      <div class="step" id="step-0" data-color="#00ff9d">
-        <span class="step-icon">⌕</span>
-        <span class="step-label">web_search</span>
-        <span class="step-spinner"></span>
-        <span class="step-check">✓</span>
-      </div>
-      <div class="step" id="step-1" data-color="#00c8ff">
-        <span class="step-icon">↓</span>
-        <span class="step-label">web_fetch</span>
-        <span class="step-spinner"></span>
-        <span class="step-check">✓</span>
-      </div>
-      <div class="step" id="step-2" data-color="#ff6b35">
-        <span class="step-icon">◈</span>
-        <span class="step-label">synthesise</span>
-        <span class="step-spinner"></span>
-        <span class="step-check">✓</span>
-      </div>
-      <div class="step" id="step-3" data-color="#ffffff">
-        <span class="step-icon">▤</span>
-        <span class="step-label">output</span>
-        <span class="step-spinner"></span>
-        <span class="step-check">✓</span>
-      </div>
+      <div class="step" id="step-0" data-color="#c4847a"><span class="step-icon">⌕</span><span class="step-label">web_search</span><span class="step-spinner"></span><span class="step-check">✓</span></div>
+      <div class="step" id="step-1" data-color="#9b7b8a"><span class="step-icon">↓</span><span class="step-label">web_fetch</span><span class="step-spinner"></span><span class="step-check">✓</span></div>
+      <div class="step" id="step-2" data-color="#b8a99a"><span class="step-icon">◈</span><span class="step-label">synthesise</span><span class="step-spinner"></span><span class="step-check">✓</span></div>
+      <div class="step" id="step-3" data-color="#d4c8c4"><span class="step-icon">▤</span><span class="step-label">output</span><span class="step-spinner"></span><span class="step-check">✓</span></div>
     </div>
   </div>
 
-  <!-- Stage 2: Code -->
   <div id="code-section" class="section" style="display:none">
     <div class="section-label">02 · CODE</div>
     <div id="code-block">
@@ -215,243 +106,262 @@
     </div>
   </div>
 
-  <!-- Synthesising spinner -->
-  <div id="synth-spinner" style="display:none">synthesising<span class="dots">...</span></div>
+  <div id="synth-spinner" style="display:none">synthesising<span style="animation:blink 1s step-end infinite">...</span></div>
 
-  <!-- Stage 3: Results -->
   <div id="results-section" class="section" style="display:none">
     <div class="section-label">03 · OUTPUT</div>
-
-    <div class="card">
-      <div class="card-label">EXECUTIVE SUMMARY</div>
-      <div class="card-body" id="r-summary"></div>
-    </div>
-
+    <div class="card"><div class="card-label">SUMMARY</div><div class="card-body" id="r-summary"></div></div>
     <div class="two-col">
-      <div class="card" id="risk-card">
-        <div class="card-label">RISK LEVEL</div>
-        <div class="risk-value" id="r-risk"></div>
-      </div>
-      <div class="card">
-        <div class="card-label">RECOMMENDED ACTION</div>
-        <div class="action-value" id="r-action"></div>
-      </div>
+      <div class="card" id="verdict-card"><div class="card-label">VERDICT</div><div class="verdict-value" id="r-verdict"></div></div>
+      <div class="card"><div class="card-label">WORTH FOLLOWING BECAUSE</div><div class="action-value" id="r-reason"></div></div>
     </div>
-
     <div class="two-col">
-      <div class="card">
-        <div class="card-label" style="color:#00ff9d">web_search →</div>
-        <div id="r-search"></div>
-      </div>
-      <div class="card">
-        <div class="card-label" style="color:#00c8ff">web_fetch →</div>
-        <div id="r-fetch"></div>
-      </div>
+      <div class="card"><div class="card-label" style="color:#c4847a">web_search found →</div><div id="r-search"></div></div>
+      <div class="card"><div class="card-label" style="color:#9b7b8a">web_fetch pulled →</div><div id="r-fetch"></div></div>
     </div>
-
-    <div class="card" style="margin-bottom:16px">
-      <div class="card-label">MARKET CONTEXT</div>
-      <div style="font-size:12px;color:#444;line-height:1.6" id="r-context"></div>
-    </div>
-
+    <div class="card" style="margin-bottom:16px"><div class="card-label">ONE THING TO WATCH</div><div style="font-size:12px;color:#4a3f3f;line-height:1.7" id="r-watch"></div></div>
     <div class="results-footer">
       <span class="time-label" id="r-time"></span>
       <button id="reset-btn" onclick="reset()">↺ run again</button>
     </div>
   </div>
-
-  <div id="error-box" style="display:none" class="error-box">
-    Pipeline error. <span style="text-decoration:underline;cursor:pointer" onclick="reset()">reset</span>
-  </div>
-
 </div>
 
 <script>
-  const CODE_LINES = [
-    { text: '// 1. Search for relevant sources', color: '#555', delay: 0 },
-    { text: 'const results = await web_search({', color: '#00ff9d', delay: 300 },
-    { text: '  query: EVENT_TRIGGER,', color: '#ccc', delay: 500 },
-    { text: '  limit: 5', color: '#ccc', delay: 650 },
-    { text: '});', color: '#00ff9d', delay: 800 },
-    { text: '', color: '', delay: 900 },
-    { text: '// 2. Fetch full content from top results', color: '#555', delay: 1000 },
-    { text: 'const pages = await Promise.all(', color: '#00c8ff', delay: 1300 },
-    { text: '  results.map(r => web_fetch({ url: r.url }))', color: '#ccc', delay: 1500 },
-    { text: ');', color: '#00c8ff', delay: 1700 },
-    { text: '', color: '', delay: 1800 },
-    { text: '// 3. Synthesise with OpenClaw', color: '#555', delay: 1900 },
-    { text: 'const brief = await openclaw.synthesise({', color: '#ff6b35', delay: 2100 },
-    { text: '  sources: pages,', color: '#ccc', delay: 2300 },
-    { text: '  event: EVENT_TRIGGER,', color: '#ccc', delay: 2450 },
-    { text: '  output: "structured_brief"', color: '#ccc', delay: 2600 },
-    { text: '});', color: '#ff6b35', delay: 2750 },
-  ];
+const CODE_LINES = [
+  { text: '// 1. Search for the startup', color: '#555', delay: 0 },
+  { text: 'const results = await web_search({', color: '#c4847a', delay: 300 },
+  { text: '  query: STARTUP_NAME,', color: '#ccc', delay: 500 },
+  { text: '  limit: 5', color: '#ccc', delay: 650 },
+  { text: '});', color: '#c4847a', delay: 800 },
+  { text: '', color: '', delay: 900 },
+  { text: '// 2. Fetch their site + coverage', color: '#555', delay: 1000 },
+  { text: 'const pages = await Promise.all(', color: '#9b7b8a', delay: 1300 },
+  { text: '  results.map(r => web_fetch({ url: r.url }))', color: '#ccc', delay: 1500 },
+  { text: ');', color: '#9b7b8a', delay: 1700 },
+  { text: '', color: '', delay: 1800 },
+  { text: '// 3. Synthesise with OpenClaw', color: '#555', delay: 1900 },
+  { text: 'const brief = await openclaw.synthesise({', color: '#b8a99a', delay: 2100 },
+  { text: '  sources: pages,', color: '#ccc', delay: 2300 },
+  { text: '  query: "worth following?",', color: '#ccc', delay: 2450 },
+  { text: '  output: "structured_brief"', color: '#ccc', delay: 2600 },
+  { text: '});', color: '#b8a99a', delay: 2750 },
+];
 
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  let running = false;
-
-  function setChip(el) {
-    document.getElementById('query-input').value = el.textContent;
-    onInput();
-  }
-
-  function onInput() {
-    const v = document.getElementById('query-input').value.trim();
-    const btn = document.getElementById('run-btn');
-    btn.classList.toggle('ready', v.length > 0);
-  }
-
-  function setStepStatus(idx, status) {
-    const el = document.getElementById('step-' + idx);
-    const color = el.dataset.color;
-    const icon = el.querySelector('.step-icon');
-    const label = el.querySelector('.step-label');
-    const spinner = el.querySelector('.step-spinner');
-    const check = el.querySelector('.step-check');
-
-    el.classList.remove('active', 'done');
-    el.style.border = '1px solid #1e1e1e';
-    el.style.background = 'transparent';
-    el.style.opacity = '0.3';
-    icon.style.color = '#333';
-    label.style.color = '#444';
-    spinner.style.display = 'none';
-    check.style.display = 'none';
-
-    if (status === 'active') {
-      el.classList.add('active');
-      el.style.border = `1px solid ${color}66`;
-      el.style.background = color + '06';
-      el.style.opacity = '1';
-      icon.style.color = color;
-      label.style.color = color + 'cc';
-      spinner.style.display = 'inline-block';
-      spinner.style.borderColor = color;
-      spinner.style.borderTopColor = 'transparent';
-    } else if (status === 'done') {
-      el.classList.add('done');
-      el.style.border = `1px solid ${color}`;
-      el.style.background = color + '12';
-      el.style.opacity = '1';
-      icon.style.color = color;
-      label.style.color = color;
-      check.style.display = 'inline';
-      check.style.color = color;
+const SCENARIOS = [
+  {
+    keywords: ['perplexity'],
+    result: {
+      searchResults: ['Perplexity AI raises $500M at $9B valuation — The Verge', 'Perplexity vs Google: the search war heating up in 2026', 'Perplexity CEO Aravind Srinivas on building the answer engine'],
+      fetchedInsights: ['Product is live and growing — 15M daily active users reported in latest coverage', 'Strong VC backing from Nvidia, Jeff Bezos, and IVP — signal of serious institutional conviction'],
+      brief: {
+        summary: 'Perplexity is a well-funded AI search engine challenging Google directly. It has real traction, serious investors, and a clear product that people are actually using daily.',
+        verdict: '✓ FOLLOW',
+        verdictColor: '#c4847a',
+        reason: 'Fast-moving company at the centre of the AI search wars. High signal-to-noise ratio if you care about where search is going.',
+        watch: 'Publisher licensing disputes are an open legal risk — worth tracking how they resolve content attribution at scale.'
+      },
+      timeToOutput: '63 seconds'
     }
-  }
-
-  async function typeCodeLine(lineEl, text, color) {
-    lineEl.style.color = color || '#ccc';
-    if (!text) return;
-    for (let i = 0; i <= text.length; i++) {
-      lineEl.innerHTML = text.slice(0, i) + (i < text.length ? '<span class="cursor">▋</span>' : '');
-      await sleep(22);
+  },
+  {
+    keywords: ['linear'],
+    result: {
+      searchResults: ['Linear: the project management tool beloved by engineers — Lenny\'s Newsletter', 'Linear raises $35M Series B — targets high-performance teams', 'Why Linear is winning the developer tools market in 2026'],
+      fetchedInsights: ['Product is design-forward and keyboard-first — strong cult following in engineering teams', 'Bootstrapped mentality despite VC funding — team is small, shipping is fast'],
+      brief: {
+        summary: 'Linear is a project management tool with a fierce following among engineers and product teams. It competes with Jira but wins on speed, design, and developer experience.',
+        verdict: '✓ FOLLOW',
+        verdictColor: '#c4847a',
+        reason: 'Rare case of a B2B tool that people genuinely love. High quality taste in product decisions — worth watching as a case study in developer tool design.',
+        watch: 'Still expanding into enterprise — whether they can scale without losing their opinionated design philosophy is the key tension to watch.'
+      },
+      timeToOutput: '71 seconds'
     }
-  }
-
-  async function runCodeAnimation(query) {
-    const container = document.getElementById('code-lines');
-    container.innerHTML = '';
-    for (let i = 0; i < CODE_LINES.length; i++) {
-      const { text, color, delay } = CODE_LINES[i];
-      const prev = i === 0 ? 0 : CODE_LINES[i - 1].delay;
-      await sleep(delay - prev);
-      const lineEl = document.createElement('div');
-      lineEl.className = 'code-line';
-      container.appendChild(lineEl);
-      await typeCodeLine(lineEl, text.replace('EVENT_TRIGGER', `"${query}"`), color);
+  },
+  {
+    keywords: ['replit'],
+    result: {
+      searchResults: ['Replit raises $97M to become the AI-native IDE — TechCrunch', 'Replit Agent: build full apps in plain English — demo breakdown', 'Replit vs GitHub Codespaces: who wins the browser IDE war?'],
+      fetchedInsights: ['Replit Agent lets non-coders build and deploy apps end-to-end — major product shift in 2025', '20M+ users on the platform, heavily skewed toward education and beginners'],
+      brief: {
+        summary: 'Replit has evolved from a browser IDE into an AI-native app builder. It\'s one of the most interesting experiments in making software creation accessible to everyone.',
+        verdict: '✓ FOLLOW',
+        verdictColor: '#c4847a',
+        reason: 'At the frontier of the "anyone can build software" thesis. Highly relevant if you care about AI agents, no-code, or the future of software development.',
+        watch: 'Monetisation is still maturing — the gap between free users and paying customers is wide. Sustainability model worth keeping an eye on.'
+      },
+      timeToOutput: '68 seconds'
     }
-  }
-
-  async function runPipeline() {
-    const query = document.getElementById('query-input').value.trim();
-    if (!query || running) return;
-    running = true;
-
-    // Reset UI
-    document.getElementById('input-area').style.display = 'none';
-    document.getElementById('event-label').style.display = 'block';
-    document.getElementById('event-value').textContent = query;
-    document.getElementById('pipeline-section').style.display = 'block';
-    document.getElementById('code-section').style.display = 'none';
-    document.getElementById('synth-spinner').style.display = 'none';
-    document.getElementById('results-section').style.display = 'none';
-    document.getElementById('error-box').style.display = 'none';
-    [0,1,2,3].forEach(i => setStepStatus(i, 'idle'));
-
-    // Stage 1: pipeline steps
-    await sleep(300);
-    setStepStatus(0, 'active'); await sleep(1000);
-    setStepStatus(0, 'done');  setStepStatus(1, 'active'); await sleep(1000);
-    setStepStatus(1, 'done');  setStepStatus(2, 'active'); await sleep(600);
-
-    // Stage 2: code types out
-    document.getElementById('code-section').style.display = 'block';
-    await runCodeAnimation(query);
-    await sleep(800);
-
-    // Stage 3: fetch
-    setStepStatus(2, 'done'); setStepStatus(3, 'active');
-    document.getElementById('synth-spinner').style.display = 'block';
-
-    try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          system: `You are OpenClaw, an AI operations engine. Given a business event, simulate what web_search and web_fetch surface, then produce a structured brief.\n\nReturn ONLY valid JSON (no markdown, no backticks):\n{\n  "searchResults": ["short result 1", "short result 2", "short result 3"],\n  "fetchedInsights": ["insight 1", "insight 2"],\n  "brief": {\n    "summary": "2 sentence executive summary",\n    "riskLevel": "low|medium|high",\n    "marketContext": "one sentence",\n    "recommendedAction": "one concrete next step"\n  },\n  "timeToOutput": "e.g. 87 seconds"\n}`,
-          messages: [{ role: 'user', content: `Business event: "${query}"` }],
-        }),
-      });
-      const data = await res.json();
-      const raw = data.content.map(i => i.text || '').join('');
-      const result = JSON.parse(raw.replace(/```json|```/g, '').trim());
-
-      setStepStatus(3, 'done');
-      document.getElementById('synth-spinner').style.display = 'none';
-
-      const riskColors = { low: '#00ff9d', medium: '#ffb800', high: '#ff4444' };
-      const rc = riskColors[result.brief?.riskLevel] || '#fff';
-
-      document.getElementById('r-summary').textContent = result.brief?.summary || '';
-      document.getElementById('r-risk').textContent = (result.brief?.riskLevel || '').toUpperCase();
-      document.getElementById('r-risk').style.color = rc;
-      document.getElementById('risk-card').style.borderColor = rc + '22';
-      document.getElementById('r-action').textContent = result.brief?.recommendedAction || '';
-      document.getElementById('r-context').textContent = result.brief?.marketContext || '';
-      document.getElementById('r-time').textContent = 'completed in ' + (result.timeToOutput || '');
-
-      const searchEl = document.getElementById('r-search');
-      searchEl.innerHTML = (result.searchResults || []).map(r => `<div class="source-item">${r}</div>`).join('');
-      const fetchEl = document.getElementById('r-fetch');
-      fetchEl.innerHTML = (result.fetchedInsights || []).map(r => `<div class="source-item">${r}</div>`).join('');
-
-      document.getElementById('results-section').style.display = 'block';
-      document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    } catch (e) {
-      document.getElementById('synth-spinner').style.display = 'none';
-      document.getElementById('error-box').style.display = 'block';
+  },
+  {
+    keywords: ['vercel'],
+    result: {
+      searchResults: ['Vercel raises $250M Series E at $3.25B valuation', 'Next.js and the frontend cloud: how Vercel dominates modern web deployment', 'Vercel vs Netlify in 2026: who is winning the deployment wars?'],
+      fetchedInsights: ['Next.js powers a significant chunk of the modern web — Vercel owns the framework and the deployment platform', 'v0 (AI UI generator) is gaining traction fast as a new product surface'],
+      brief: {
+        summary: 'Vercel is the infrastructure layer under a huge portion of the modern web. They own the most popular React framework and are expanding into AI-assisted frontend development.',
+        verdict: '✓ FOLLOW',
+        verdictColor: '#c4847a',
+        reason: 'Critical infrastructure play with a smart AI expansion via v0. If you build for the web, Vercel\'s product decisions directly affect your stack.',
+        watch: 'Pricing changes have caused friction with some users — worth watching how they balance developer love with enterprise revenue targets.'
+      },
+      timeToOutput: '74 seconds'
     }
+  },
+  {
+    keywords: ['cursor'],
+    result: {
+      searchResults: ['Cursor: the AI code editor taking over developer Twitter — a16z', 'Cursor vs GitHub Copilot: which AI coding tool wins in 2026?', 'Cursor raises $60M as AI coding assistants heat up'],
+      fetchedInsights: ['Cursor is a fork of VS Code with deep AI integration — adopted by a large number of professional developers rapidly', 'Word-of-mouth growth is unusually strong — most users cite it as the first AI tool that genuinely changed their workflow'],
+      brief: {
+        summary: 'Cursor is the fastest-growing AI coding tool in the market right now. It sits inside your editor rather than alongside it — which changes how it feels to use.',
+        verdict: '✓ FOLLOW',
+        verdictColor: '#c4847a',
+        reason: 'The clearest current example of AI that makes experienced developers meaningfully faster. High relevance if you write code or care about developer tooling.',
+        watch: 'Entirely dependent on frontier model APIs — their competitive moat is UX, not models. Worth watching how they differentiate as competitors catch up.'
+      },
+      timeToOutput: '59 seconds'
+    }
+  },
+];
 
-    running = false;
-  }
+const DEFAULT_RESULT = {
+  searchResults: ['Searching recent coverage and announcements...', 'Pulling founder background and funding history', 'Scanning product reviews and user sentiment'],
+  fetchedInsights: ['No major red flags found in public coverage', 'Early stage — limited public information available to assess traction'],
+  brief: {
+    summary: 'Not enough public signal to make a strong call yet. The startup exists but hasn\'t generated enough coverage or community discussion to assess properly.',
+    verdict: '? WATCH',
+    verdictColor: '#ffb800',
+    reason: 'Too early or too niche to call. Worth bookmarking and checking again in 3–6 months when there\'s more signal.',
+    watch: 'Look for: first customer stories, founder credibility, and whether the problem they\'re solving is real and large.'
+  },
+  timeToOutput: '81 seconds'
+};
 
-  function reset() {
-    running = false;
-    document.getElementById('input-area').style.display = 'block';
-    document.getElementById('event-label').style.display = 'none';
-    document.getElementById('pipeline-section').style.display = 'none';
-    document.getElementById('code-section').style.display = 'none';
-    document.getElementById('synth-spinner').style.display = 'none';
-    document.getElementById('results-section').style.display = 'none';
-    document.getElementById('error-box').style.display = 'none';
-    document.getElementById('query-input').value = '';
-    document.getElementById('run-btn').classList.remove('ready');
-    [0,1,2,3].forEach(i => setStepStatus(i, 'idle'));
+function getResult(query) {
+  const q = query.toLowerCase();
+  for (const s of SCENARIOS) { if (s.keywords.some(k => q.includes(k))) return s.result; }
+  return DEFAULT_RESULT;
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let running = false;
+
+function setChip(el) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('query-input').value = el.textContent;
+  onInput();
+}
+
+function onInput() {
+  const v = document.getElementById('query-input').value.trim();
+  document.getElementById('run-btn').classList.toggle('ready', v.length > 0);
+}
+
+function setStepStatus(idx, status) {
+  const el = document.getElementById('step-' + idx);
+  const color = el.dataset.color;
+  const icon = el.querySelector('.step-icon');
+  const label = el.querySelector('.step-label');
+  const spinner = el.querySelector('.step-spinner');
+  const check = el.querySelector('.step-check');
+  el.style.border = '1px solid #1e1e1e'; el.style.background = 'transparent'; el.style.opacity = '0.3';
+  icon.style.color = '#333'; label.style.color = '#444';
+  spinner.style.display = 'none'; check.style.display = 'none';
+  if (status === 'active') {
+    el.style.border = `1px solid ${color}66`; el.style.background = color + '06'; el.style.opacity = '1';
+    icon.style.color = color; label.style.color = color + 'cc';
+    spinner.style.display = 'inline-block'; spinner.style.borderColor = color; spinner.style.borderTopColor = 'transparent';
+  } else if (status === 'done') {
+    el.style.border = `1px solid ${color}`; el.style.background = color + '12'; el.style.opacity = '1';
+    icon.style.color = color; label.style.color = color;
+    check.style.display = 'inline'; check.style.color = color;
   }
+}
+
+async function typeCodeLine(lineEl, text, color) {
+  lineEl.style.color = color || '#ccc';
+  if (!text) return;
+  for (let i = 0; i <= text.length; i++) {
+    lineEl.innerHTML = text.slice(0, i) + (i < text.length ? '<span class="cursor">▋</span>' : '');
+    await sleep(22);
+  }
+}
+
+async function runCodeAnimation(query) {
+  const container = document.getElementById('code-lines');
+  container.innerHTML = '';
+  for (let i = 0; i < CODE_LINES.length; i++) {
+    const { text, color, delay } = CODE_LINES[i];
+    const prev = i === 0 ? 0 : CODE_LINES[i - 1].delay;
+    await sleep(delay - prev);
+    const lineEl = document.createElement('div');
+    lineEl.className = 'code-line';
+    container.appendChild(lineEl);
+    await typeCodeLine(lineEl, text.replace('STARTUP_NAME', `"${query}"`), color);
+  }
+}
+
+async function runPipeline() {
+  const query = document.getElementById('query-input').value.trim();
+  if (!query || running) return;
+  running = true;
+  document.getElementById('input-area').style.display = 'none';
+  document.getElementById('event-label').style.display = 'block';
+  document.getElementById('event-value').textContent = query;
+  document.getElementById('pipeline-section').style.display = 'block';
+  document.getElementById('code-section').style.display = 'none';
+  document.getElementById('synth-spinner').style.display = 'none';
+  document.getElementById('results-section').style.display = 'none';
+  [0,1,2,3].forEach(i => setStepStatus(i, 'idle'));
+
+  await sleep(300);
+  setStepStatus(0, 'active'); await sleep(1000);
+  setStepStatus(0, 'done'); setStepStatus(1, 'active'); await sleep(1000);
+  setStepStatus(1, 'done'); setStepStatus(2, 'active'); await sleep(600);
+
+  document.getElementById('code-section').style.display = 'block';
+  await runCodeAnimation(query);
+  await sleep(800);
+
+  setStepStatus(2, 'done'); setStepStatus(3, 'active');
+  document.getElementById('synth-spinner').style.display = 'block';
+  await sleep(1200);
+
+  const result = getResult(query);
+
+  document.getElementById('r-summary').textContent = result.brief.summary;
+  document.getElementById('r-verdict').textContent = result.brief.verdict;
+  document.getElementById('r-verdict').style.color = result.brief.verdictColor;
+  document.getElementById('verdict-card').style.borderColor = result.brief.verdictColor + '33';
+  document.getElementById('r-reason').textContent = result.brief.reason;
+  document.getElementById('r-watch').textContent = result.brief.watch;
+  document.getElementById('r-time').textContent = 'completed in ' + result.timeToOutput;
+  document.getElementById('r-search').innerHTML = result.searchResults.map(r => `<div class="source-item">${r}</div>`).join('');
+  document.getElementById('r-fetch').innerHTML = result.fetchedInsights.map(r => `<div class="source-item">${r}</div>`).join('');
+
+  setStepStatus(3, 'done');
+  document.getElementById('synth-spinner').style.display = 'none';
+  document.getElementById('results-section').style.display = 'block';
+  document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  running = false;
+}
+
+function reset() {
+  running = false;
+  document.getElementById('input-area').style.display = 'block';
+  document.getElementById('event-label').style.display = 'none';
+  document.getElementById('pipeline-section').style.display = 'none';
+  document.getElementById('code-section').style.display = 'none';
+  document.getElementById('synth-spinner').style.display = 'none';
+  document.getElementById('results-section').style.display = 'none';
+  document.getElementById('query-input').value = '';
+  document.getElementById('run-btn').classList.remove('ready');
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  [0,1,2,3].forEach(i => setStepStatus(i, 'idle'));
+}
 </script>
 </body>
 </html>
