@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Research Pipeline Demo</title>
+  <title>OpenClaw · Research Pipeline Demo</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,7 +65,7 @@
 <body>
 <div id="app">
   <div class="header">
-    <div class="eyebrow">AI· RESEARCH PIPELINE · DEMO</div>
+    <div class="eyebrow">AI · RESEARCH PIPELINE · DEMO</div>
     <h1>is this startup <em>worth</em> following?</h1>
     <p>drop in a name. watch the pipeline decide.</p>
   </div>
@@ -73,9 +73,9 @@
   <div id="input-area">
     <div class="chips">
       <button class="chip" onclick="setChip(this)">Perplexity AI</button>
-      <button class="chip" onclick="setChip(this)">Linear</button>
+      <button class="chip" onclick="setChip(this)">Granola</button>
       <button class="chip" onclick="setChip(this)">Replit</button>
-      <button class="chip" onclick="setChip(this)">Vercel</button>
+      <button class="chip" onclick="setChip(this)">Jasper AI</button>
       <button class="chip" onclick="setChip(this)">Cursor</button>
     </div>
     <div class="input-row">
@@ -101,7 +101,7 @@
   <div id="code-section" class="section" style="display:none">
     <div class="section-label">02 · CODE</div>
     <div id="code-block">
-      <div id="code-filename">AI.pipeline.js</div>
+      <div id="code-filename">pipeline.js</div>
       <div id="code-lines"></div>
     </div>
   </div>
@@ -113,7 +113,7 @@
     <div class="card"><div class="card-label">SUMMARY</div><div class="card-body" id="r-summary"></div></div>
     <div class="two-col">
       <div class="card" id="verdict-card"><div class="card-label">VERDICT</div><div class="verdict-value" id="r-verdict"></div></div>
-      <div class="card"><div class="card-label">WORTH FOLLOWING BECAUSE</div><div class="action-value" id="r-reason"></div></div>
+      <div class="card"><div class="card-label">VERDICT REASON</div><div class="action-value" id="r-reason"></div></div>
     </div>
     <div class="two-col">
       <div class="card"><div class="card-label" style="color:#c4847a">web_search found →</div><div id="r-search"></div></div>
@@ -141,7 +141,7 @@ const CODE_LINES = [
   { text: ');', color: '#9b7b8a', delay: 1700 },
   { text: '', color: '', delay: 1800 },
   { text: '// 3. Synthesise', color: '#555', delay: 1900 },
-  { text: 'const brief = await .synthesise({', color: '#b8a99a', delay: 2100 },
+  { text: 'const brief = await synthesise({', color: '#b8a99a', delay: 2100 },
   { text: '  sources: pages,', color: '#ccc', delay: 2300 },
   { text: '  query: "worth following?",', color: '#ccc', delay: 2450 },
   { text: '  output: "structured_brief"', color: '#ccc', delay: 2600 },
@@ -165,18 +165,18 @@ const SCENARIOS = [
     }
   },
   {
-    keywords: ['linear'],
+    keywords: ['granola'],
     result: {
-      searchResults: ['Linear: the project management tool beloved by engineers — Lenny\'s Newsletter', 'Linear raises $35M Series B — targets high-performance teams', 'Why Linear is winning the developer tools market in 2026'],
-      fetchedInsights: ['Product is design-forward and keyboard-first — strong cult following in engineering teams', 'Bootstrapped mentality despite VC funding — team is small, shipping is fast'],
+      searchResults: ['Granola: the AI notepad for meetings that thinks differently — Product Hunt', 'Granola raises seed round — betting on local-first AI meeting notes', 'Granola vs Otter.ai vs Notion AI: which meeting tool actually works?'],
+      fetchedInsights: ['Runs locally on Mac — processes audio without sending everything to the cloud, a genuine differentiator for privacy-conscious teams', 'Still early, small team, limited platform support — Windows and mobile not yet available'],
       brief: {
-        summary: 'Linear is a project management tool with a fierce following among engineers and product teams. It competes with Jira but wins on speed, design, and developer experience.',
-        verdict: '✓ FOLLOW',
-        verdictColor: '#c4847a',
-        reason: 'Rare case of a B2B tool that people genuinely love. High quality taste in product decisions — worth watching as a case study in developer tool design.',
-        watch: 'Still expanding into enterprise — whether they can scale without losing their opinionated design philosophy is the key tension to watch.'
+        summary: 'Granola is an AI meeting notepad that runs locally on Mac and takes notes the way you actually think. Early but genuinely interesting — a different philosophy from the crowded Otter.ai space.',
+        verdict: '? WATCH',
+        verdictColor: '#ffb800',
+        reason: 'Local-first AI is a smart and underexplored bet. If the privacy angle resonates with your team, worth keeping an eye on as it matures.',
+        watch: 'Too early to fully commit. Mac only, small team, limited integrations. Check back in six months when the product has more surface area to evaluate.'
       },
-      timeToOutput: '71 seconds'
+      timeToOutput: '77 seconds'
     }
   },
   {
@@ -195,18 +195,18 @@ const SCENARIOS = [
     }
   },
   {
-    keywords: ['vercel'],
+    keywords: ['jasper'],
     result: {
-      searchResults: ['Vercel raises $250M Series E at $3.25B valuation', 'Next.js and the frontend cloud: how Vercel dominates modern web deployment', 'Vercel vs Netlify in 2026: who is winning the deployment wars?'],
-      fetchedInsights: ['Next.js powers a significant chunk of the modern web — Vercel owns the framework and the deployment platform', 'v0 (AI UI generator) is gaining traction fast as a new product surface'],
+      searchResults: ['Jasper AI cuts 30% of staff as AI writing market shifts — TechCrunch', 'Jasper vs ChatGPT in 2026: is there still a case for Jasper?', 'How Jasper went from $1.5B valuation to fighting for relevance'],
+      fetchedInsights: ['Jasper built its business on GPT-3 wrappers before ChatGPT went public — the core value proposition evaporated almost overnight in 2023', 'Has pivoted multiple times since — now positioning as a brand voice tool but user reviews reflect confusion about what it actually does'],
       brief: {
-        summary: 'Vercel is the infrastructure layer under a huge portion of the modern web. They own the most popular React framework and are expanding into AI-assisted frontend development.',
-        verdict: '✓ FOLLOW',
-        verdictColor: '#c4847a',
-        reason: 'Critical infrastructure play with a smart AI expansion via v0. If you build for the web, Vercel\'s product decisions directly affect your stack.',
-        watch: 'Pricing changes have caused friction with some users — worth watching how they balance developer love with enterprise revenue targets.'
+        summary: 'Jasper was the AI writing darling of 2022. Then ChatGPT launched and did the same thing for free. It has been pivoting ever since and has not found a convincing new identity.',
+        verdict: '✗ SKIP',
+        verdictColor: '#ff5555',
+        reason: 'The original use case no longer requires a paid tool. The pivots since have not produced a compelling reason to pay when better alternatives exist for free.',
+        watch: 'Unless they find a genuinely differentiated angle — brand voice enforcement at enterprise scale is their best bet — this is a cautionary tale more than a product recommendation.'
       },
-      timeToOutput: '74 seconds'
+      timeToOutput: '81 seconds'
     }
   },
   {
